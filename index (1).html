@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magic 8 Ball</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Magic 8 Ball</h1>
+    <div class="controls">
+      <button id="soundBtn" class="icon-btn" type="button" aria-label="Turn sound off" title="Sound on/off">🔊</button>
+      <button id="settingsBtn" class="icon-btn" type="button" aria-label="Edit answers" title="Edit answers">⚙️</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="ball-wrap" aria-hidden="true">
+      <div id="ball" class="ball">
+        <div class="ball-shine"></div>
+        <div class="window">
+          <span class="eight">8</span>
+          <div id="triangle" class="triangle">
+            <p id="triangleText"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p id="caption" class="caption" aria-live="polite">Ask, and the 8 ball shall answer.</p>
+
+    <p class="set-label">Answer set: <button id="setLabelBtn" class="linklike" type="button" title="Change answer set">Classic 20</button></p>
+
+    <form id="askForm" novalidate>
+      <label for="question">Ask a yes/no question</label>
+      <div class="row">
+        <input id="question" type="text" maxlength="140" placeholder="Will it rain tomorrow?" autocomplete="off" enterkeyhint="go">
+        <button id="askBtn" class="primary" type="submit">Ask</button>
+      </div>
+      <p id="msg" class="msg" role="status"></p>
+    </form>
+
+    <div id="answerBox" class="answer-box" aria-live="polite" hidden>
+      <p id="answerQ" class="answer-q"></p>
+      <p id="answerA" class="answer-a"></p>
+    </div>
+
+    <div class="actions">
+      <button id="shareBtn" class="ghost" type="button" disabled>Copy / share result</button>
+      <button id="motionBtn" class="ghost" type="button" hidden>Enable phone shake</button>
+    </div>
+
+    <section class="history" aria-labelledby="historyTitle">
+      <div class="history-head">
+        <h2 id="historyTitle">History</h2>
+        <button id="clearHistory" class="ghost small" type="button">Erase history</button>
+      </div>
+      <ul id="historyList"></ul>
+    </section>
+  </main>
+
+  <dialog id="settings" aria-labelledby="settingsTitle">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="settingsTitle">My answer sets</h2>
+        <button id="closeSettings" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div class="set-bar">
+        <label for="setSelect" class="visually-hidden">Answer set</label>
+        <select id="setSelect"></select>
+        <button id="menuBtn" class="icon-btn" type="button" aria-label="Set options" aria-haspopup="menu" aria-expanded="false" title="Set options">⋯</button>
+        <div id="setMenu" class="set-menu" role="menu" aria-label="Set options" hidden>
+          <button id="newSetBtn" class="menu-item" type="button" role="menuitem">New set…</button>
+          <button id="renameSetBtn" class="menu-item" type="button" role="menuitem">Rename…</button>
+          <button id="deleteSetBtn" class="menu-item danger" type="button" role="menuitem">Delete…</button>
+        </div>
+      </div>
+
+      <form id="setPanel" class="set-panel" hidden>
+        <label id="panelLabel" for="setName"></label>
+        <div class="row">
+          <input id="setName" type="text" maxlength="30" autocomplete="off">
+          <button id="panelOk" class="primary" type="submit">Create</button>
+          <button id="panelCancel" class="ghost" type="button">Cancel</button>
+        </div>
+        <select id="startSelect" aria-label="How to start the new set">
+          <option value="copy">Start with a copy of the current set</option>
+          <option value="empty">Start with an empty set</option>
+        </select>
+      </form>
+
+      <div id="previewBall" class="ball preview-ball" role="img" aria-label="Live preview of the answer in the ball">
+        <div class="ball-shine"></div>
+        <div class="window">
+          <span class="eight">8</span>
+          <div class="triangle"><p id="previewText"></p></div>
+        </div>
+      </div>
+
+      <p id="setHint" class="hint"></p>
+      <ul id="answerList" class="answer-list"></ul>
+      <form id="addForm" class="row">
+        <input id="newAnswer" type="text" maxlength="60" placeholder="Add a new answer…" aria-label="New answer" autocomplete="off">
+        <button id="addBtn" class="primary" type="submit">Add</button>
+      </form>
+      <div class="dialog-foot">
+        <span id="answerCount" class="hint"></span>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
